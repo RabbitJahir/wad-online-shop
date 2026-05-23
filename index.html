@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Technoblade's Vault</title>
+    <link rel="stylesheet" href="style/index.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="login-body">
+    <div class="login-bg" aria-hidden="true">
+      <div class="stripe s-red"></div>
+      <div class="stripe s-blue"></div>
+      <div class="stripe s-yellow"></div>
+      <div class="stripe-overlay"></div>
+    </div>
+
+    <div class="login-wrap">
+      <div class="login-card">
+        <div class="login-icon">⚔</div>
+        <h1 class="login-title">Technoblade's Vault</h1>
+
+        <form id="loginForm" novalidate>
+          <div class="field-group">
+            <label for="uname">Username</label>
+            <input
+              type="text"
+              id="uname"
+              placeholder="Enter username"
+              required
+            />
+          </div>
+          <div class="field-group">
+            <label for="pass">Password</label>
+            <input
+              type="password"
+              id="pass"
+              placeholder="Enter password"
+              required
+            />
+          </div>
+          <p class="login-error" id="loginError"></p>
+          <button type="submit" class="btn-login">Enter the Vault</button>
+        </form>
+
+        <p class="login-hint">
+          Admin: <code>rabbit / rabbit</code> &nbsp;·&nbsp; User:
+          <code>username / password</code>
+        </p>
+      </div>
+    </div>
+
+    <script>
+      const USERS = {
+        rabbit: { password: "rabbit", role: "admin" },
+        username: { password: "password", role: "user" },
+      };
+
+      document
+        .getElementById("loginForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const u = document.getElementById("uname").value.trim();
+          const p = document.getElementById("pass").value;
+          const err = document.getElementById("loginError");
+
+          if (USERS[u] && USERS[u].password === p) {
+            // Pass the username in the URL so the next page can display it
+            if (USERS[u].role === "admin") {
+              window.location.href = "admin.html?user=" + u;
+            } else {
+              window.location.href = "user.html?user=" + u;
+            }
+          } else {
+            err.textContent = "Invalid username or password.";
+            document.getElementById("uname").value = "";
+            document.getElementById("pass").value = "";
+          }
+        });
+    </script>
+  </body>
+</html>
